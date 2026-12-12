@@ -1,0 +1,10 @@
+// Host-runnable validation for the p256 package. Run with:
+//   vanic run test/host_test.vani
+//   vanic run test/host_test.vani --backend=llvm
+use "../src/lib.vani";
+
+fn main() -> i64 {
+  assert p256_self_test() == 0;
+  print "p256: RFC 5903 + Bluetooth SC sample ECDH, public keys, rejections PASS";
+  return 0;
+}
